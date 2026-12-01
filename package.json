@@ -45,17 +45,17 @@
       {
         "command": "smartTab.indent",
         "key": "tab",
-        "when": "smartTab.manualIndentation && editorTextFocus && !editorReadonly && !editorTabMovesFocus && !inSnippetMode && !suggestWidgetVisible && !inlineSuggestionVisible && !tabShouldAcceptInlineEdit && !tabShouldJumpToInlineEdit"
+        "when": "smartTab.active && editorTextFocus && !editorReadonly && !editorTabMovesFocus && !inSnippetMode && !suggestWidgetVisible && !inlineSuggestionVisible && !tabShouldAcceptInlineEdit && !tabShouldJumpToInlineEdit"
       },
       {
         "command": "smartTab.outdent",
         "key": "shift+tab",
-        "when": "smartTab.manualIndentation && editorTextFocus && !editorReadonly && !editorTabMovesFocus && !inSnippetMode"
+        "when": "smartTab.active && editorTextFocus && !editorReadonly && !editorTabMovesFocus && !inSnippetMode"
       },
       {
         "command": "smartTab.backspace",
         "key": "backspace",
-        "when": "smartTab.manualIndentation && editorTextFocus && !editorReadonly && !inSnippetMode"
+        "when": "smartTab.active && editorTextFocus && !editorReadonly && !inSnippetMode"
       }
     ]
   }

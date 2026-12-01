@@ -2,6 +2,9 @@
 
 ## [UNRELEASED]
 
+- The active condition simplified to `editor.tabSize !== editor.indentSize`.
+- `editor.insertSpaces` is no longer needed to be manually set.
+
 ## 0.3.0, 2026-11-27
 
 - Manual `Indent using spaces` now works as expected.

@@ -2,9 +2,8 @@
 
 const vscode = require('vscode');
 
-function usesManualTabIndentation(editor) {
-  return !!editor && !editor.options.insertSpaces
-    && !vscode.workspace.getConfiguration('editor', editor.document).get('detectIndentation');
+function isActive(editor) {
+  return !!editor && editor.options.tabSize !== editor.options.indentSize;
 }
 
 function shiftIndentation(indentation, amount, tabSize) {
@@ -48,7 +47,7 @@ function shiftLines(editor, edit, direction) {
 
 function indent() {
   const editor = vscode.window.activeTextEditor;
-  if (!usesManualTabIndentation(editor)) {
+  if (!isActive(editor)) {
     return;
   }
 
@@ -64,7 +63,7 @@ function indent() {
 
 function backspace() {
   const editor = vscode.window.activeTextEditor;
-  if (!usesManualTabIndentation(editor)) {
+  if (!isActive(editor)) {
     return vscode.commands.executeCommand('deleteLeft');
   }
 
@@ -83,33 +82,27 @@ function backspace() {
 }
 
 function activate(context) {
-  const updateIndentationContext = () => vscode.commands.executeCommand(
-    'setContext', 'smartTab.manualIndentation', usesManualTabIndentation(vscode.window.activeTextEditor),
+  const updateActiveContext = () => vscode.commands.executeCommand(
+    'setContext', 'smartTab.active', isActive(vscode.window.activeTextEditor),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand('smartTab.indent', indent),
     vscode.commands.registerCommand('smartTab.backspace', backspace),
     vscode.commands.registerTextEditorCommand('smartTab.outdent', (editor, edit) => {
-      if (usesManualTabIndentation(editor)) {
+      if (isActive(editor)) {
         shiftLines(editor, edit, -1);
       }
     }),
-    vscode.window.onDidChangeActiveTextEditor(updateIndentationContext),
+    vscode.window.onDidChangeActiveTextEditor(updateActiveContext),
     vscode.window.onDidChangeTextEditorOptions(({ textEditor }) => {
       if (textEditor === vscode.window.activeTextEditor) {
-        return updateIndentationContext();
-      }
-    }),
-    vscode.workspace.onDidChangeWorkspaceFolders(updateIndentationContext),
-    vscode.workspace.onDidChangeConfiguration(event => {
-      if (event.affectsConfiguration('editor.detectIndentation')) {
-        return updateIndentationContext();
+        return updateActiveContext();
       }
     }),
   );
 
-  return updateIndentationContext();
+  return updateActiveContext();
 }
 
 module.exports = { activate };
