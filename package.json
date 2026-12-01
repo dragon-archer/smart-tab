@@ -45,7 +45,7 @@
       {
         "command": "smartTab.indent",
         "key": "tab",
-        "when": "smartTab.active && editorTextFocus && !editorReadonly && !editorTabMovesFocus && !inSnippetMode && !suggestWidgetVisible && !inlineSuggestionVisible && !tabShouldAcceptInlineEdit && !tabShouldJumpToInlineEdit"
+        "when": "(smartTab.active || smartTab.normalizeIndentation) && editorTextFocus && !editorReadonly && !editorTabMovesFocus && !inSnippetMode && !suggestWidgetVisible && !inlineSuggestionVisible && !tabShouldAcceptInlineEdit && !tabShouldJumpToInlineEdit"
       },
       {
         "command": "smartTab.outdent",

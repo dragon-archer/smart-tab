@@ -4,6 +4,7 @@
 
 - The active condition simplified to `editor.tabSize !== editor.indentSize`.
 - `editor.insertSpaces` is no longer needed to be manually set.
+- When Smart Tab is not active, the behavior is now really the same as built-in.
 
 ## 0.3.0, 2026-11-27
 
